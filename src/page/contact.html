@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuxeCart | Contact</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="./src/styles/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#6366f1',
+                        secondary: '#4f46e5',
+                        accent: '#10b981',
+                        dark: '#1f2937',
+                        light: '#f9fafb',
+                        gold: '#f59e0b',
+                        'dark-800': '#1e293b'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif']
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+      /* small helpers for floating labels and inputs */
+      .input-wrap { position: relative; }
+      .floating-label {
+        position: absolute;
+        left: 14px;
+        top: 10px;
+        pointer-events: none;
+        transition: all .15s ease;
+        color: rgba(55,65,81,.7);
+        font-size: .92rem;
+      }
+      input:focus + .floating-label,
+      textarea:focus + .floating-label,
+      input:not(:placeholder-shown) + .floating-label,
+      textarea:not(:placeholder-shown) + .floating-label {
+        transform: translateY(-18px);
+        font-size: .75rem;
+        color: rgba(99,102,241,1);
+      }
+      .field-error { color: #ef4444; font-size: .875rem; margin-top: .25rem; }
+      .toast { transition: transform .2s ease, opacity .2s ease; }
+    </style>
+</head>
+<body class="font-sans bg-light text-dark">
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-sm shadow-sm">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center">
+                    <a href="#" class="text-2xl font-bold text-primary flex items-center">
+                        <i class="fas fa-crown text-gold mr-2"></i>LuxeCart
+                    </a>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="../../index.html" class="text-gray-700 hover:text-primary font-medium transition duration-300 border-b-2 border-transparent hover:border-primary py-1">Home</a>
+                    <a href="./products.html" class="text-gray-700 hover:text-primary font-medium transition duration-300 border-b-2 border-transparent hover:border-primary py-1">Products</a> 
+                    <a href="./contact.html" aria-current="page" class="text-primary font-semibold border-b-2 border-primary py-1">Contact</a>
+                </nav>
+                
+                <div class="flex items-center space-x-4">
+                    <div class="relative">
+                        <button id="cart-button" class="text-gray-700 hover:text-primary transition duration-300 relative" aria-label="Open cart">
+                            <i class="fas fa-shopping-cart text-xl"></i>
+                            <span id="cart-count" class="absolute -top-2 -right-2 bg-accent text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center hidden">0</span>
+                        </button>
+                    </div>
+                    <a href="#" class="text-gray-700 hover:text-primary transition duration-300" aria-label="Account">
+                        <i class="fas fa-user-circle text-xl"></i>
+                    </a>
+                    <a href="#" class="hidden md:block bg-primary text-white px-4 py-2 rounded-lg font-medium hover:bg-secondary transition duration-300">
+                        Sign In
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="bg-gradient-to-b from-white to-gray-50 py-12">
+      <div class="container mx-auto px-4 max-w-4xl text-center">
+        <h1 class="text-4xl md:text-5xl font-extrabold text-dark serif">Contact LuxeCart</h1>
+        <p class="mt-4 text-gray-600">We’d love to hear from you — questions, feedback or custom orders. Reach out and we’ll respond within one business day.</p>
+      </div>
+    </section>
+
+    <!-- Contact Section (improved) -->
+<section id="contact" class="container mx-auto px-4 py-12 max-w-6xl">
+  <div class="bg-white rounded-2xl shadow-lg overflow-hidden grid grid-cols-1 md:grid-cols-2">
+    <!-- left: info + map -->
+    <div class="p-8 bg-gradient-to-b from-white to-gray-50 flex flex-col gap-6">
+      <div>
+        <h2 class="text-2xl font-bold text-dark">Get in touch</h2>
+        <p class="text-gray-600 mt-2">Prefer calling or mail? Use the options below or send a message — we respond fast.</p>
+      </div>
+
+      <div class="space-y-4">
+        <div class="flex items-start gap-4">
+          <div class="text-primary text-2xl"><i class="fas fa-phone"></i></div>
+          <div>
+            <div class="font-medium">Phone</div>
+            <a href="tel:+1234567890" class="text-gray-600 hover:text-primary">+1 (234) 567-890</a>
+            <div class="text-sm text-gray-400">Mon–Fri 9:00–18:00</div>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-4">
+          <div class="text-primary text-2xl"><i class="fas fa-envelope"></i></div>
+          <div>
+            <div class="font-medium">Email</div>
+            <a href="mailto:support@luxecart.com" class="text-gray-600 hover:text-primary">support@luxecart.com</a>
+            <div class="text-sm text-gray-400">Response typically within 24 hours</div>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-4">
+          <div class="text-primary text-2xl"><i class="fas fa-map-marker-alt"></i></div>
+          <div>
+            <div class="font-medium">Visit</div>
+            <div class="text-gray-600">123 Luxury Ave, Suite 400, City</div>
+            <a href="https://www.google.com/maps" target="_blank" class="text-sm text-primary hover:underline">Open in Google Maps</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-auto">
+        <h3 class="font-medium text-gray-700 mb-2">Our location</h3>
+        <div class="rounded-lg overflow-hidden border border-gray-100 shadow-sm">
+          <iframe class="w-full h-40 md:h-48" loading="lazy" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.019116... (replace with your map embed)" aria-label="Map showing LuxeCart location"></iframe>
+        </div>
+      </div>
+    </div>
+
+    <!-- right: form -->
+    <div class="p-8">
+      <form id="contact-form" class="space-y-4" action="#" method="post" novalidate aria-describedby="form-status">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="input-wrap">
+            <input id="name" name="name" type="text" placeholder=" " required class="border rounded-xl w-full px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary" />
+            <label for="name" class="floating-label">Your name</label>
+            <div id="name-error" class="field-error" aria-live="polite"></div>
+          </div>
+
+          <div class="input-wrap">
+            <input id="email" name="email" type="email" placeholder=" " required class="border rounded-xl w-full px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary" />
+            <label for="email" class="floating-label">Your email</label>
+            <div id="email-error" class="field-error" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <div class="input-wrap">
+          <input id="subject" name="subject" type="text" placeholder=" " class="border rounded-xl w-full px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary" />
+          <label for="subject" class="floating-label">Subject (optional)</label>
+        </div>
+
+        <div class="input-wrap">
+          <textarea id="message" name="message" rows="6" placeholder=" " required class="border rounded-xl w-full px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary resize-none"></textarea>
+          <label for="message" class="floating-label">Message</label>
+          <div id="message-error" class="field-error" aria-live="polite"></div>
+        </div>
+
+        <div class="flex items-center justify-between gap-4">
+          <button id="send-btn" type="submit" class="bg-primary text-white px-6 py-3 rounded-xl font-medium hover:bg-secondary transition disabled:opacity-50" aria-live="polite">
+            <i class="fas fa-paper-plane mr-2"></i> Send Message
+          </button>
+
+          <div id="form-status" class="text-sm text-gray-600" aria-live="polite" role="status"></div>
+        </div>
+      </form>
+
+      <!-- small privacy note -->
+      <p class="text-xs text-gray-400 mt-4">By sending a message you agree to our <a href="#" class="text-primary hover:underline">privacy policy</a>.</p>
+    </div>
+  </div>
+
+  <!-- success toast (hidden) -->
+  <div id="toast" class="fixed right-6 bottom-6 z-50 bg-white border-l-4 border-accent shadow-lg rounded-lg px-4 py-3 hidden toast" role="status" aria-live="polite">
+    <div class="flex items-start gap-3">
+      <div class="text-accent text-xl mt-1"><i class="fas fa-check-circle"></i></div>
+      <div>
+        <div class="font-medium">Message sent</div>
+        <div id="toast-msg" class="text-sm text-gray-600">Thanks — we'll be in touch shortly.</div>
+      </div>
+      <button id="toast-close" class="ml-4 text-gray-400 hover:text-gray-600" aria-label="Close notification"><i class="fas fa-times"></i></button>
+    </div>
+  </div>
+</section>
+
+    <!-- Footer -->
+    <footer class="bg-dark-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4 flex items-center">
+                        <i class="fas fa-crown text-gold mr-2"></i> LuxeCart
+                    </h3>
+                    <p class="text-gray-400">Premium products for a premium lifestyle. Quality guaranteed.</p>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-300">Home</a></li>
+                        <li><a href="#products" class="text-gray-400 hover:text-white transition duration-300">Products</a></li>
+                        <li><a href="#categories" class="text-gray-400 hover:text-white transition duration-300">Categories</a></li>
+                        <li><a href="#testimonials" class="text-gray-400 hover:text-white transition duration-300">Testimonials</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Customer Service</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-300">FAQ</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-300">Shipping Policy</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-300">Returns & Refunds</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-300">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Stay Connected</h3>
+                    <div class="flex space-x-4 mb-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition duration-300"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition duration-300"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition duration-300"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition duration-300"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                    <p class="text-gray-400 mb-2">Subscribe for updates</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Your email" class="px-4 py-2 rounded-l-lg w-full text-dark focus:outline-none">
+                        <button class="bg-primary px-4 py-2 rounded-r-lg hover:bg-secondary transition duration-300">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2023 LuxeCart. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+      // Simple client-side validation + simulated submit
+      (function() {
+        const form = document.getElementById('contact-form');
+        const sendBtn = document.getElementById('send-btn');
+        const statusEl = document.getElementById('form-status');
+        const toast = document.getElementById('toast');
+        const toastClose = document.getElementById('toast-close');
+
+        function showError(id, msg) {
+          document.getElementById(id).textContent = msg || '';
+        }
+
+        function validate() {
+          let ok = true;
+          const name = form.name.value.trim();
+          const email = form.email.value.trim();
+          const message = form.message.value.trim();
+
+          showError('name-error', '');
+          showError('email-error', '');
+          showError('message-error', '');
+
+          if (!name) { showError('name-error', 'Please enter your name'); ok = false; }
+          if (!email) { showError('email-error', 'Please enter your email'); ok = false; }
+          else if (!/^\S+@\S+\.\S+$/.test(email)) { showError('email-error', 'Enter a valid email'); ok = false; }
+          if (!message || message.length < 10) { showError('message-error', 'Message must be at least 10 characters'); ok = false; }
+
+          return ok;
+        }
+
+        form.addEventListener('submit', function(e) {
+          e.preventDefault();
+          if (!validate()) {
+            statusEl.textContent = 'Please fix errors above.';
+            statusEl.classList.remove('text-green-500');
+            statusEl.classList.add('text-red-500');
+            return;
+          }
+
+          sendBtn.disabled = true;
+          statusEl.textContent = 'Sending...';
+          statusEl.classList.remove('text-red-500');
+          statusEl.classList.remove('text-green-500');
+          // simulate network
+          setTimeout(() => {
+            // success
+            form.reset();
+            statusEl.textContent = 'Message sent — thanks!';
+            statusEl.classList.remove('text-red-500');
+            statusEl.classList.add('text-green-500');
+
+            // show toast
+            toast.classList.remove('hidden');
+            toast.style.opacity = '1';
+            toast.style.transform = 'translateY(0)';
+            // auto-hide
+            setTimeout(() => {
+              toast.classList.add('hidden');
+            }, 4000);
+
+            sendBtn.disabled = false;
+          }, 900);
+        });
+
+        toastClose.addEventListener('click', function() {
+          toast.classList.add('hidden');
+        });
+      })();
+    </script>
+</body>
+</html>
